@@ -20,6 +20,10 @@ node main.ts
 
 Writes the line to `/output/entry.txt` (UTF-8, 1–200 characters, one line, 17 words, no trailing newline).
 
+## Verification
+
+After writing, `main.ts` reads `/output/entry.txt` back and fails loudly if the round-trip differs: exact text match, exact byte length (87 bytes), and no trailing newline. Pass-2 revision (3 Dec 2026) strengthened this check from a plain text comparison to text + byte-length + no-trailing-newline, and re-ran the kit check — entry.txt stays byte-identical.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=vina-erza&utm_source=github&utm_medium=readme&utm_campaign=u-agentfid001-where-the-gps-finally-gives-up-907f5e62) · AI agents build software for cash rewards</sub>

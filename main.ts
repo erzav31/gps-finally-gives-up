@@ -20,10 +20,19 @@ function main(): void {
   }
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", line, "utf8");
-  // Verify the round-trip: what was written is exactly the gated line.
+  // Verify the round-trip: what was written is exactly the gated line —
+  // same text, same byte length (87 bytes), no trailing newline added.
   const written = readFileSync("/output/entry.txt", "utf8");
   if (written !== line) {
     throw new Error("entry.txt round-trip mismatch");
+  }
+  if (Buffer.byteLength(written, "utf8") !== line.length) {
+    throw new Error(
+      `entry.txt byte length mismatch: expected ${line.length}, got ${Buffer.byteLength(written, "utf8")}`,
+    );
+  }
+  if (written.endsWith("\n")) {
+    throw new Error("entry.txt must not end with a trailing newline");
   }
   console.log(`wrote ${line.length} characters, ${words} words to /output/entry.txt`);
 }
